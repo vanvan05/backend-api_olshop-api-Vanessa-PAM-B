@@ -23,3 +23,10 @@ $routes->get('/produk/(:num)','ProdukController::detail/$1');
 $routes->post('/review','ReviewController::create');
 $routes->get('/review/produk/(:num)','ReviewController::list/$1');
 $routes->delete('/review/(:num)','ReviewController::hapus/$1');
+$routes->get(
+    '/gambar/(:segment)',
+    'ProdukController::gambar/$1'
+);
+
+$routes->post('/pesanan', 'PesananController::create');
+$routes->get('/pesanan', 'PesananController::list');

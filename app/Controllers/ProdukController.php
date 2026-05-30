@@ -39,4 +39,19 @@ class ProdukController extends RestfulController
             $produk
         );
     }
+
+    public function gambar($namaFile)
+{
+    $path = FCPATH . 'uploads/' . $namaFile;
+
+    if (!file_exists($path)) {
+        return $this->response->setStatusCode(404);
+    }
+
+    header('Access-Control-Allow-Origin: *');
+    header('Content-Type: ' . mime_content_type($path));
+
+    readfile($path);
+    exit;
+}
 }
